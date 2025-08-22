@@ -1,0 +1,346 @@
+name: Autograding Tests
+on:
+  push:
+  workflow_dispatch:
+  repository_dispatch:
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Verificar diretório outputs
+      uses: classroom-resources/autograding-io-grader@v1
+      id: outputs-dir-test
+      with:
+        test-name: 'Verificar diretório outputs'
+        command: 'test -d outputs'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 10
+
+    - name: Verificar diretório meu_diretorio
+      uses: classroom-resources/autograding-io-grader@v1
+      id: meu-diretorio-test
+      with:
+        test-name: 'Verificar diretório meu_diretorio'
+        command: 'test -d meu_diretorio'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 10
+
+    - name: Verificar ex1_pwd.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex1-pwd-test
+      with:
+        test-name: 'Verificar arquivo ex1_pwd.txt'
+        command: 'test -f outputs/ex1_pwd.txt && test -s outputs/ex1_pwd.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex2_ls_simples.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex2-ls-simples-test
+      with:
+        test-name: 'Verificar arquivo ex2_ls_simples.txt'
+        command: 'test -f outputs/ex2_ls_simples.txt && test -s outputs/ex2_ls_simples.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex2_ls_detalhado.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex2-ls-detalhado-test
+      with:
+        test-name: 'Verificar arquivo ex2_ls_detalhado.txt'
+        command: 'test -f outputs/ex2_ls_detalhado.txt && test -s outputs/ex2_ls_detalhado.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex2_ls_exemplos.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex2-ls-exemplos-test
+      with:
+        test-name: 'Verificar arquivo ex2_ls_exemplos.txt'
+        command: 'test -f outputs/ex2_ls_exemplos.txt && test -s outputs/ex2_ls_exemplos.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex3_navegacao.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex3-navegacao-test
+      with:
+        test-name: 'Verificar arquivo ex3_navegacao.txt'
+        command: 'test -f outputs/ex3_navegacao.txt && test -s outputs/ex3_navegacao.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex4_criacao.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex4-criacao-test
+      with:
+        test-name: 'Verificar arquivo ex4_criacao.txt'
+        command: 'test -f outputs/ex4_criacao.txt && test -s outputs/ex4_criacao.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex5_escrita.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex5-escrita-test
+      with:
+        test-name: 'Verificar arquivo ex5_escrita.txt'
+        command: 'test -f outputs/ex5_escrita.txt && test -s outputs/ex5_escrita.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex6_copia.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex6-copia-test
+      with:
+        test-name: 'Verificar arquivo ex6_copia.txt'
+        command: 'test -f outputs/ex6_copia.txt && test -s outputs/ex6_copia.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex7_mover.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex7-mover-test
+      with:
+        test-name: 'Verificar arquivo ex7_mover.txt'
+        command: 'test -f outputs/ex7_mover.txt && test -s outputs/ex7_mover.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex8_cat.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex8-cat-test
+      with:
+        test-name: 'Verificar arquivo ex8_cat.txt'
+        command: 'test -f outputs/ex8_cat.txt && test -s outputs/ex8_cat.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex8_head.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex8-head-test
+      with:
+        test-name: 'Verificar arquivo ex8_head.txt'
+        command: 'test -f outputs/ex8_head.txt && test -s outputs/ex8_head.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex8_tail.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex8-tail-test
+      with:
+        test-name: 'Verificar arquivo ex8_tail.txt'
+        command: 'test -f outputs/ex8_tail.txt && test -s outputs/ex8_tail.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex8_wc.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex8-wc-test
+      with:
+        test-name: 'Verificar arquivo ex8_wc.txt'
+        command: 'test -f outputs/ex8_wc.txt && test -s outputs/ex8_wc.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex9_grep.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex9-grep-test
+      with:
+        test-name: 'Verificar arquivo ex9_grep.txt'
+        command: 'test -f outputs/ex9_grep.txt && test -s outputs/ex9_grep.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex10_pipe.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex10-pipe-test
+      with:
+        test-name: 'Verificar arquivo ex10_pipe.txt'
+        command: 'test -f outputs/ex10_pipe.txt && test -s outputs/ex10_pipe.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex10_count.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex10-count-test
+      with:
+        test-name: 'Verificar arquivo ex10_count.txt'
+        command: 'test -f outputs/ex10_count.txt && test -s outputs/ex10_count.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex10_sort.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex10-sort-test
+      with:
+        test-name: 'Verificar arquivo ex10_sort.txt'
+        command: 'test -f outputs/ex10_sort.txt && test -s outputs/ex10_sort.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex11_sistema.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex11-sistema-test
+      with:
+        test-name: 'Verificar arquivo ex11_sistema.txt'
+        command: 'test -f outputs/ex11_sistema.txt && test -s outputs/ex11_sistema.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex12_processos.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex12-processos-test
+      with:
+        test-name: 'Verificar arquivo ex12_processos.txt'
+        command: 'test -f outputs/ex12_processos.txt && test -s outputs/ex12_processos.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex13_historico.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex13-historico-test
+      with:
+        test-name: 'Verificar arquivo ex13_historico.txt'
+        command: 'test -f outputs/ex13_historico.txt && test -s outputs/ex13_historico.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar ex14_ajuda.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: ex14-ajuda-test
+      with:
+        test-name: 'Verificar arquivo ex14_ajuda.txt'
+        command: 'test -f outputs/ex14_ajuda.txt && test -s outputs/ex14_ajuda.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar verificacao_final.txt
+      uses: classroom-resources/autograding-io-grader@v1
+      id: verificacao-final-test
+      with:
+        test-name: 'Verificar arquivo verificacao_final.txt'
+        command: 'test -f outputs/verificacao_final.txt && test -s outputs/verificacao_final.txt'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 5
+
+    - name: Verificar RELATORIO.md existe
+      uses: classroom-resources/autograding-io-grader@v1
+      id: relatorio-exists-test
+      with:
+        test-name: 'Verificar RELATORIO.md existe'
+        command: 'test -f RELATORIO.md'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 10
+
+    - name: Verificar se RELATORIO.md foi modificado
+      uses: classroom-resources/autograding-io-grader@v1
+      id: relatorio-modified-test
+      with:
+        test-name: 'Verificar se RELATORIO.md foi modificado'
+        command: '! diff -q RELATORIO.md RELATORIO_TEMPLATE.md'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 10
+
+    - name: Verificar conteúdo meu_diretorio
+      uses: classroom-resources/autograding-io-grader@v1
+      id: meu-diretorio-content-test
+      with:
+        test-name: 'Verificar conteúdo meu_diretorio'
+        command: 'test -d meu_diretorio && [ $(find meu_diretorio -type f | wc -l) -gt 0 ]'
+        expected-output: ''
+        comparison-method: 'exact'
+        timeout: 10
+        max-score: 10
+
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        OUTPUTS-DIR-TEST_RESULTS: "${{ steps.outputs-dir-test.outputs.result }}"
+        MEU-DIRETORIO-TEST_RESULTS: "${{ steps.meu-diretorio-test.outputs.result }}"
+        EX1-PWD-TEST_RESULTS: "${{ steps.ex1-pwd-test.outputs.result }}"
+        EX2-LS-SIMPLES-TEST_RESULTS: "${{ steps.ex2-ls-simples-test.outputs.result }}"
+        EX2-LS-DETALHADO-TEST_RESULTS: "${{ steps.ex2-ls-detalhado-test.outputs.result }}"
+        EX2-LS-EXEMPLOS-TEST_RESULTS: "${{ steps.ex2-ls-exemplos-test.outputs.result }}"
+        EX3-NAVEGACAO-TEST_RESULTS: "${{ steps.ex3-navegacao-test.outputs.result }}"
+        EX4-CRIACAO-TEST_RESULTS: "${{ steps.ex4-criacao-test.outputs.result }}"
+        EX5-ESCRITA-TEST_RESULTS: "${{ steps.ex5-escrita-test.outputs.result }}"
+        EX6-COPIA-TEST_RESULTS: "${{ steps.ex6-copia-test.outputs.result }}"
+        EX7-MOVER-TEST_RESULTS: "${{ steps.ex7-mover-test.outputs.result }}"
+        EX8-CAT-TEST_RESULTS: "${{ steps.ex8-cat-test.outputs.result }}"
+        EX8-HEAD-TEST_RESULTS: "${{ steps.ex8-head-test.outputs.result }}"
+        EX8-TAIL-TEST_RESULTS: "${{ steps.ex8-tail-test.outputs.result }}"
+        EX8-WC-TEST_RESULTS: "${{ steps.ex8-wc-test.outputs.result }}"
+        EX9-GREP-TEST_RESULTS: "${{ steps.ex9-grep-test.outputs.result }}"
+        EX10-PIPE-TEST_RESULTS: "${{ steps.ex10-pipe-test.outputs.result }}"
+        EX10-COUNT-TEST_RESULTS: "${{ steps.ex10-count-test.outputs.result }}"
+        EX10-SORT-TEST_RESULTS: "${{ steps.ex10-sort-test.outputs.result }}"
+        EX11-SISTEMA-TEST_RESULTS: "${{ steps.ex11-sistema-test.outputs.result }}"
+        EX12-PROCESSOS-TEST_RESULTS: "${{ steps.ex12-processos-test.outputs.result }}"
+        EX13-HISTORICO-TEST_RESULTS: "${{ steps.ex13-historico-test.outputs.result }}"
+        EX14-AJUDA-TEST_RESULTS: "${{ steps.ex14-ajuda-test.outputs.result }}"
+        VERIFICACAO-FINAL-TEST_RESULTS: "${{ steps.verificacao-final-test.outputs.result }}"
+        RELATORIO-EXISTS-TEST_RESULTS: "${{ steps.relatorio-exists-test.outputs.result }}"
+        RELATORIO-MODIFIED-TEST_RESULTS: "${{ steps.relatorio-modified-test.outputs.result }}"
+        MEU-DIRETORIO-CONTENT-TEST_RESULTS: "${{ steps.meu-diretorio-content-test.outputs.result }}"
+      with:
+        runners: outputs-dir-test,meu-diretorio-test,ex1-pwd-test,ex2-ls-simples-test,ex2-ls-detalhado-test,ex2-ls-exemplos-test,ex3-navegacao-test,ex4-criacao-test,ex5-escrita-test,ex6-copia-test,ex7-mover-test,ex8-cat-test,ex8-head-test,ex8-tail-test,ex8-wc-test,ex9-grep-test,ex10-pipe-test,ex10-count-test,ex10-sort-test,ex11-sistema-test,ex12-processos-test,ex13-historico-test,ex14-ajuda-test,verificacao-final-test,relatorio-exists-test,relatorio-modified-test,meu-diretorio-content-test
